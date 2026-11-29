@@ -3837,12 +3837,12 @@
 
   /* ── Boutons : la couleur « pression » repart toujours vers le blanc (fondu), plus jamais collée ── */
   @media (hover:none), (pointer:coarse) {
-    .ctrl-btn { transition:color .55s ease, transform .18s cubic-bezier(0.34,1.56,0.64,1), background .35s ease; }
-    .ctrl-btn:active { color:var(--red-h); transition:color 0s, transform .08s, background .1s; }
-    .nav-btn { transition:color .55s ease, background .4s ease, transform .3s cubic-bezier(0.34,1.56,0.64,1); }
-    .nav-btn:active { color:var(--red-h); transition:color 0s, background .1s, transform .08s; }
-    #back-btn, #sources-btn, #qs-btn { transition:opacity .3s, transform .4s cubic-bezier(0.34,1.56,0.64,1), background .4s ease, color .55s ease; }
-    #back-btn:active, #sources-btn:active, #qs-btn:active { color:var(--red-h); transition:opacity .3s, transform .1s, background .1s, color 0s; }
+    .ctrl-btn:active { color:#fff; }                              /* plus de rouge qui reste « enfoncé » */
+    .nx-more-item:active { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08); transform:none; }
+    .nx-flash { animation:nxFlash .75s ease-out; }
+    .nx-more-item.nx-flash { animation:nxFlashBg .75s ease-out; }
+    @keyframes nxFlash { 0% { color:var(--red-h); transform:scale(.9); } 100% { color:#fff; transform:scale(1); } }
+    @keyframes nxFlashBg { 0% { background:rgba(220,38,38,.38); border-color:rgba(220,38,38,.65); } 100% { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08); } }
     .cc-btn { transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), background .35s ease, box-shadow .15s; }
     /* pictos des ronds du centre : proportionnés (avant : trop gros dans leur contour) */
     .cc-btn.sm { width:60px; height:60px; }  .cc-btn.sm svg { width:26px; height:26px; }
@@ -3867,12 +3867,15 @@
   }
   @media (max-height:340px) and (orientation:landscape) { #ambient-overview { display:none; } }
   @media (max-width:640px) and (orientation:portrait) {
-    #ambient-scrim { background:linear-gradient(0deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,.18) 100%); }
-    #ambient-panel { justify-content:flex-end; padding:0 20px max(11%, env(safe-area-inset-bottom)); gap:8px; }
+    #ambient-scrim { background:radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, rgba(0,0,0,.86) 100%); }
+    #ambient-panel { justify-content:center; align-items:center; text-align:center; padding:0 26px; gap:10px; }
+    #ambient-badge { justify-content:center; }
+    #ambient-overview { border-left:none; padding-left:0; text-align:center; }
     #ambient-logo, #ambient-mode.amb-full #ambient-logo { font-size:1.6rem; }
     #ambient-logo img, #ambient-mode.amb-full #ambient-logo img { max-width:min(260px, 78%); max-height:84px; }
+    #ambient-logo img { margin:0 auto; }
     #ambient-meta, #ambient-mode.amb-full #ambient-meta { font-size:.74rem; margin-top:2px; }
-    #ambient-overview { font-size:.88rem; line-height:1.45; -webkit-line-clamp:4; margin-top:4px; }
+    #ambient-overview { font-size:.9rem; line-height:1.5; -webkit-line-clamp:5; margin-top:6px; max-width:34ch; }
   }
 
   /* ── PORTRAIT téléphone : haut de l'écran en lignes séparées, barre du bas simplifiée ── */
@@ -3900,35 +3903,87 @@
     /* vidéo entière (plus rognée sur les côtés) */
     #player-wrap video, #player-wrap #freeze-frame { object-fit:contain; }
 
-    /* ligne 1 : Retour (gauche) — Sources + Langue/Qualité (droite) */
-    #back-btn { top:max(10px, env(safe-area-inset-top)); left:max(10px, env(safe-area-inset-left)); height:44px; padding:0 14px; font-size:.9rem; gap:6px; }
-    #sources-btn { top:max(10px, env(safe-area-inset-top)); right:max(64px, calc(env(safe-area-inset-right) + 64px)); height:44px; padding:0 14px; font-size:.9rem; gap:6px; }
+    /* Barre du haut (une seule ligne) :  [←]  Titre · épisode  [🌐] [⚙ langue/qualité]  — boutons ronds, sans texte */
+    #back-btn, #sources-btn, #qs-btn { top:max(10px, env(safe-area-inset-top)); width:44px; height:44px; padding:0; border-radius:50%; justify-content:center; gap:0; }
+    #back-btn { left:max(10px, env(safe-area-inset-left)); }
+    #back-btn span, #sources-btn span, #qs-btn-label { display:none; }
+    #back-btn svg, #sources-btn svg, #qs-btn svg { width:22px; height:22px; }
+    #qs-btn { right:max(10px, env(safe-area-inset-right)); }
+    #sources-btn { right:max(62px, calc(env(safe-area-inset-right) + 62px)); }
     #player-wrap:has(#qs-btn[hidden]) #sources-btn { right:max(10px, env(safe-area-inset-right)); }
-    #qs-btn { top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right)); width:44px; height:44px; padding:0; justify-content:center; }
-    #qs-btn-label { display:none; }
-    /* ligne 2 : Précédent / Épisodes / Suivant */
-    #nav-group { top:calc(max(10px, env(safe-area-inset-top)) + 54px); left:max(10px, env(safe-area-inset-left)); right:max(10px, env(safe-area-inset-right)); gap:8px; }
-    /* ligne 3 : affiche + titre */
-    #title-info { top:calc(max(10px, env(safe-area-inset-top)) + 112px); left:max(10px, env(safe-area-inset-left)); right:10px; }
-    #title-poster { width:56px; height:78px; }
+    #title-info { top:max(10px, env(safe-area-inset-top)); left:max(62px, calc(env(safe-area-inset-left) + 62px)); right:max(114px, calc(env(safe-area-inset-right) + 114px)); height:44px; align-items:center; pointer-events:none; }
+    #title-poster { display:none; }
+    #title-text { min-width:0; }
+    #title-text h3 { font-size:.98rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #title-text p { font-size:.74rem; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #title-text #media-duration { display:none; }
+    .overlay-top { height:90px; }
     #qs-pop { top:calc(max(10px, env(safe-area-inset-top)) + 54px); right:max(10px, env(safe-area-inset-right)); }
+    /* Précédent / Épisodes / Suivant : sur une ligne, juste au-dessus de la timeline */
+    #nav-group { top:auto; bottom:calc(max(10px, env(safe-area-inset-bottom)) + 102px); left:max(12px, env(safe-area-inset-left)); right:max(12px, env(safe-area-inset-right)); gap:8px; }
+    .nav-btn { padding:0 14px; height:42px; font-size:.86rem; gap:6px; }
+    .nav-btn.nav-mid { padding:0 16px; }
+    .nav-btn-label { display:inline; }
+    #player-wrap.cv #skip-intro-btn { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 160px); }
+    #player-wrap.cv #up-next-card { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 160px); }
 
     /* barre du bas : une seule ligne  [lecture · son · temps]  …  [CC · ⋯ · plein écran] */
     .bottom-row { flex-wrap:nowrap; }
     .left-ctrls { flex:1 1 auto; min-width:0; }
     .right-ctrls { flex:0 0 auto; justify-content:flex-end; gap:2px; }
     #time-display { margin-left:8px; padding-right:0; }
-    .right-ctrls > .ctrl-btn:not(#subtitles-btn):not(#fullscreen-btn):not(#nx-more-btn) { display:none; }
+    .right-ctrls > .ctrl-btn:not(#settings-btn):not(#fullscreen-btn):not(#nx-more-btn) { display:none; }
     #nx-more-btn { display:flex; }
     .ctrl-btn { padding:10px; }
     .ctrl-btn svg { width:24px; height:24px; }
   }
-  /* Watch Party portrait : même principe, un peu plus compact */
+  /* Watch Party portrait : même principe, un peu plus compact (le lecteur est plus petit) */
   @media (max-width:640px) and (orientation:portrait) {
-    body.wp-room-active:not(.wp-fullscreen) #back-btn, body.wp-room-active:not(.wp-fullscreen) #sources-btn, body.wp-room-active:not(.wp-fullscreen) #qs-btn { top:8px; height:40px; }
-    body.wp-room-active:not(.wp-fullscreen) #qs-btn { width:40px; }
+    body.wp-room-active:not(.wp-fullscreen) #back-btn, body.wp-room-active:not(.wp-fullscreen) #sources-btn, body.wp-room-active:not(.wp-fullscreen) #qs-btn { top:8px; width:40px; height:40px; }
     body.wp-room-active:not(.wp-fullscreen) #sources-btn { right:58px; }
-    body.wp-room-active:not(.wp-fullscreen) #nav-group { top:56px; }
+    body.wp-room-active:not(.wp-fullscreen) #title-info { display:flex; top:8px; height:40px; left:56px; right:106px; }
+    body.wp-room-active:not(.wp-fullscreen) #nav-group { bottom:92px; }
+    body.wp-room-active:not(.wp-fullscreen) #center-controls { padding-bottom:48px; }
+    body.wp-room-active:not(.wp-fullscreen) .nav-btn { height:36px; padding:0 12px; font-size:.8rem; }
+  }
+
+  /* ── PAYSAGE téléphone : même barre du haut que le portrait (boutons ronds + titre), navigation au-dessus de la timeline ── */
+  @media (max-height:520px) and (orientation:landscape) {
+    #back-btn, #sources-btn, #qs-btn { top:max(8px, env(safe-area-inset-top)); width:42px; height:42px; padding:0; border-radius:50%; justify-content:center; gap:0; }
+    #back-btn { left:max(12px, env(safe-area-inset-left)); }
+    #back-btn span, #sources-btn span, #qs-btn-label { display:none; }
+    #back-btn svg, #sources-btn svg, #qs-btn svg { width:21px; height:21px; }
+    #qs-btn { right:max(12px, env(safe-area-inset-right)); }
+    #sources-btn { right:max(62px, calc(env(safe-area-inset-right) + 62px)); }
+    #player-wrap:has(#qs-btn[hidden]) #sources-btn { right:max(12px, env(safe-area-inset-right)); }
+    #title-info { top:max(8px, env(safe-area-inset-top)); left:max(64px, calc(env(safe-area-inset-left) + 64px)); right:max(116px, calc(env(safe-area-inset-right) + 116px)); height:42px; align-items:center; pointer-events:none; }
+    #title-poster { display:none; }
+    #title-text { min-width:0; }
+    #title-text h3 { font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #title-text p { font-size:.72rem; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #title-text #media-duration { display:none; }
+    .overlay-top { height:80px; }
+    #qs-pop { top:calc(max(8px, env(safe-area-inset-top)) + 52px); right:max(12px, env(safe-area-inset-right)); }
+    #nav-group { top:auto; bottom:calc(max(6px, env(safe-area-inset-bottom)) + 84px); left:max(14px, env(safe-area-inset-left)); right:max(14px, env(safe-area-inset-right)); gap:8px; }
+    .nav-btn { padding:0 14px; height:38px; font-size:.84rem; gap:6px; }
+    .nav-btn.nav-mid { padding:0 16px; }
+    .nav-btn-label { display:inline; }
+    #player-wrap.cv #skip-intro-btn { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 134px); }
+    #player-wrap.cv #up-next-card { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 134px); }
+    body.wp-room-active:not(.wp-fullscreen) #back-btn, body.wp-room-active:not(.wp-fullscreen) #sources-btn, body.wp-room-active:not(.wp-fullscreen) #qs-btn { padding:0; width:40px; height:40px; }
+    body.wp-room-active:not(.wp-fullscreen) #sources-btn { right:58px; }
+    body.wp-room-active:not(.wp-fullscreen) #nav-group { bottom:84px; }
+    body.wp-room-active:not(.wp-fullscreen) .nav-btn { height:34px; padding:0 12px; font-size:.78rem; }
+  }
+
+  /* ── Étiquettes −10 s / +10 s : sur les bords, jamais au-dessus/en dessous des boutons du centre ── */
+  @media (hover:none), (pointer:coarse) {
+    #seek-flash { padding:0 clamp(10px, 3vw, 28px); }
+    .seek-label { font-size:1rem; padding:8px 14px; border-radius:18px; }
+  }
+  @media (max-width:640px) and (orientation:portrait) {
+    #seek-flash { padding:0 10px; }
+    .seek-label { font-size:.92rem; padding:7px 12px; border-radius:16px; }
   }
 </style>
 </head>
@@ -6240,8 +6295,7 @@ function mcQuitDirect() {
     if (wpIsHost) stopWatchParty();
     else if (wpIsGuest) leaveWatchParty();
   } catch (e) { console.error(e); }
-  if (viaLink) { window.location.href = 'https://netfloxxx.github.io'; return; }
-  performGoBack();
+  performGoBack(); // retour à l'accueil du lecteur (plus de redirection vers le site)
 }
 
 function mcCancel() {
@@ -10879,7 +10933,7 @@ function goBack() {
 function performGoBack() {
   // Retour = retour à l'ACCUEIL (la barre de recherche). Plus aucune redirection vers le site.
   try { const hs = document.getElementById('dl-hide-style'); if (hs) hs.remove(); } catch (e) {}   // l'accueil n'est plus masqué par le lien direct
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}                          // on efface l'ID du lien : un rechargement reste sur l'accueil
+  try { if (window.nxHistoryReset) window.nxHistoryReset(); else history.replaceState(null, '', location.pathname); } catch (e) {}   // on efface l'ID du lien (et l'entrée de garde) : un rechargement reste sur l'accueil
   hideGatherScreen();
   hideSourceErrorPopup();
   video.pause(); clearHLS();
@@ -16419,8 +16473,7 @@ function wpConfirmLeaveConfirm() {
     // sur ce site (aucun film/série n'était chargé avant), donc "Retour"
     // renvoie vers la page d'accueil du site plutôt que l'écran de chargement
     // vide du lecteur.
-    if (wasViaLink) { window.location.href = 'https://netfloxxx.github.io'; return; }
-    performGoBack();
+    performGoBack(); // retour à l'accueil du lecteur (plus de redirection vers le site)
   } else {
     // Fermeture via la croix (pas "Retour") : on reste sur le lecteur, repassé
     // en solo — un toast confirme donc que l'action a bien eu lieu.
@@ -17191,30 +17244,7 @@ function siteDetailUrl() {
   return 'https://netfloxxx.github.io/#f' + currentTMDB;
 }
 
-// Invité arrivé via un lien de Watch Party (?wp=CODE, PAS un code tapé à la
-// main) : il n'a souvent aucun historique de navigation sur ce site (lien
-// ouvert depuis une autre app), donc le bouton "retour" natif du
-// navigateur/téléphone le fait sortir du site sur une page noire cassée au
-// lieu de revenir à l'accueil. On pousse une entrée d'historique factice et
-// on intercepte "popstate" pour rediriger proprement vers l'accueil. Ne
-// concerne que l'invité via lien : l'hôte n'est jamais impacté.
-if ((window.wpUrlParams || new URLSearchParams('')).get('wp')) {
-  history.pushState({ wpBackGuard:true }, '', window.location.href);
-}
-window.addEventListener('popstate', () => {
-  if (!wpArrivedViaLink || wpIsHost) return;
-  if (wpIsGuest) {
-    // On reste sur place le temps que l'utilisateur confirme qu'il quitte
-    // la Watch Party ; la redirection a lieu ensuite via
-    // wpConfirmLeaveConfirm (wasViaLink).
-    history.pushState({ wpBackGuard:true }, '', window.location.href);
-    goBack();
-  } else {
-    // Watch Party déjà terminée/quittée (par ex. l'hôte l'a arrêtée) :
-    // on redirige directement, il n'y a plus rien à confirmer.
-    window.location.href = 'https://netfloxxx.github.io';
-  }
-});
+// (Bouton retour du téléphone / navigateur : géré par le module « BOUTON RETOUR » en bas de page — ferme d'abord menus/panneaux, puis revient à l'accueil.)
 
 // ── barre de soulignement glissante, partagée par toutes les barres d'onglets
 // (.settings-tabs) : Paramètres, Sous-titres, et les sous-onglets de Sources ──
@@ -18605,7 +18635,7 @@ function closeExtensionRequiredPopup() {
     // quitte la Watch Party. Arrivé via le lien : retour sur le site ; code
     // tapé à la main : on ferme juste la Watch Party (pas de changement de source).
     leaveWatchParty();
-    if (wasViaLink) { window.location.href = 'https://netfloxxx.github.io'; return; }
+    if (wasViaLink) { performGoBack(); return; } // retour à l'accueil du lecteur (plus de redirection vers le site)
     showActionToast(tr('watchparty_left_toast'));
   } else {
     goToNextSourceAfterError();
@@ -20059,10 +20089,7 @@ updateVolUI();
 
   /* ── 1) écran tactile : on retire les règles :hover des feuilles de style ── */
   (function stripHover() {
-    let noHover = false;
-    try { noHover = window.matchMedia('(hover: none), (pointer: coarse)').matches; } catch (e) {}
-    if (!noHover) return;
-    document.documentElement.classList.add('nx-touch');
+    let done = false;
     const split = sel => { const out = []; let d = 0, cur = ''; for (const ch of sel) { if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--; if (ch === ',' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
     function clean(owner) {
       let rules; try { rules = owner.cssRules; } catch (e) { return; }
@@ -20078,8 +20105,18 @@ updateVolUI();
     }
     const seen = new WeakSet();
     const run = () => Array.from(document.styleSheets).forEach(sh => { if (!seen.has(sh)) { seen.add(sh); clean(sh); } });
-    run();
-    new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
+    function strip() {
+      if (done) return; done = true;
+      document.documentElement.classList.add('nx-touch');
+      run();
+      new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
+    }
+    window.nxStripHover = strip;
+    let noHover = false;
+    try { noHover = window.matchMedia('(hover: none), (pointer: coarse)').matches; } catch (e) {}
+    if (noHover) strip();
+    // premier toucher réel = preuve d'un écran tactile : on retire les survols même si la détection au chargement a échoué
+    ['touchstart', 'pointerdown'].forEach(ev => document.addEventListener(ev, e => { if (e.type === 'pointerdown' && e.pointerType === 'mouse') return; strip(); }, { capture: true, passive: true }));
   })();
 
   /* ── 2) tap / double-tap sur l'image ── */
@@ -20241,6 +20278,16 @@ updateVolUI();
     b.textContent = 'This site is in testing: many bugs remain and are planned to be fixed. If in doubt, let me know whenever you think you’ve spotted one.';
   })();
 
+  /* ── retour d'appui : le bouton flashe en rouge puis revient au blanc (animation, jamais un état collé) ── */
+  const FLASH_SEL = '.ctrl-btn, .nav-btn, #back-btn, #sources-btn, #qs-btn, .nx-more-item';
+  document.addEventListener('pointerdown', e => {
+    if (!e.pointerType || e.pointerType === 'mouse') return;
+    const el = e.target && e.target.closest && e.target.closest(FLASH_SEL);
+    if (!el) return;
+    el.classList.remove('nx-flash'); void el.offsetWidth; el.classList.add('nx-flash');
+    setTimeout(() => el.classList.remove('nx-flash'), 800);
+  }, true);
+
   /* ── après un appui, le bouton perd le focus (plus d'état « collé ») ── */
   document.addEventListener('pointerup', e => {
     if (!e.pointerType || e.pointerType === 'mouse') return;
@@ -20252,7 +20299,7 @@ updateVolUI();
   const sheet = $('nx-more-sheet'), scrim = $('nx-more-scrim'), list = $('nx-more-list'), moreBtn = $('nx-more-btn');
   if (!sheet || !scrim || !list || !moreBtn || !pw) return;
   const SRC = [
-    () => $('settings-btn'),
+    () => $('subtitles-btn'),
     () => $('qs-ctrl-btn'),
     () => $('download-btn'),
     () => $('watchparty-btn'),
@@ -20300,6 +20347,69 @@ updateVolUI();
   scrim.addEventListener('click', e => { e.stopPropagation(); close(); });
   // rotation / agrandissement : le menu n'a plus de sens, on le ferme
   window.addEventListener('resize', () => { if (sheet.classList.contains('open') && !matchMedia('(max-width:640px) and (orientation:portrait)').matches) close(true); });
+})();
+</script>
+<script>
+/* ═══ BOUTON RETOUR DU TÉLÉPHONE / NAVIGATEUR ═══
+   Un appui ferme d'abord ce qui est ouvert (menu ⋯, popup, panneau, liste, choix saison/épisode…),
+   puis seulement ensuite revient à l'accueil (confirmation conservée en Watch Party). Jamais de sortie brutale du site. */
+(function () {
+  const $ = id => document.getElementById(id);
+  const pw = $('player-wrap'), ls = $('load-screen');
+  if (!pw || !ls) return;
+  let guard = false, pendingReset = false;
+
+  const playerShown = () => getComputedStyle(ls).display === 'none';          // l'accueil est masqué = on est dans le lecteur (ou son chargement)
+  const homeOpen = () => { const pk = $('nx-series-pick'), sg = $('suggestions'); return !!((pk && !pk.hidden) || (sg && sg.innerHTML.trim())); };
+  const closable = () => playerShown() || homeOpen();
+
+  function ensureGuard() {
+    if (guard || !closable()) return;
+    try { history.pushState({ nxGuard: true }, '', location.href); guard = true; } catch (e) {}
+  }
+  // On arme la garde après chaque interaction (le navigateur n'accepte les entrées d'historique qu'après un geste de l'utilisateur)
+  ['pointerup', 'click', 'keyup', 'input'].forEach(ev => document.addEventListener(ev, () => setTimeout(ensureGuard, 0), true));
+
+  // Retour à l'accueil depuis le bouton « Retour » du site : on retire proprement l'entrée de garde et l'ID de l'adresse
+  window.nxHistoryReset = function () {
+    if (guard) { guard = false; pendingReset = true; try { history.back(); } catch (e) { pendingReset = false; } }
+    else { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  };
+
+  const escape = () => { try { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true, cancelable: true })); } catch (e) {} };
+
+  /* → 'stay' : on reste (quelque chose a été fermé / une confirmation est affichée) · 'home' : retour à l'accueil · 'leave' : rien à gérer */
+  function handleBack() {
+    if (playerShown()) {
+      const sheet = $('nx-more-sheet');
+      if (sheet && sheet.classList.contains('open')) { sheet.classList.remove('open'); const sc = $('nx-more-scrim'); if (sc) sc.classList.remove('open'); window.nxPopupOpenFlag = false; try { showCtrls(); } catch (e) {} return 'stay'; }
+      try { if (window.nxPopupOpen && window.nxPopupOpen()) { escape(); return 'stay'; } } catch (e) {}   // popups : même effet qu'Échap (ceux qui exigent un choix ne se ferment pas)
+      try { if (typeof upNextState !== 'undefined' && upNextState.shown) { escape(); return 'stay'; } } catch (e) {}
+      try {
+        if (nxMenuIsOpen()) {
+          const wpp = $('watchparty-panel');
+          if (wpp && wpp.classList.contains('open') && typeof toggleWatchPartyPanel === 'function') toggleWatchPartyPanel();
+          closeMenus(); escape();
+          return 'stay';
+        }
+      } catch (e) {}
+      if (pw.classList.contains('ambient')) { try { showCtrls(); resetIdleTimer(); } catch (e) {} return 'stay'; }
+      const inWp = (typeof wpIsHost !== 'undefined' && wpIsHost) || (typeof wpIsGuest !== 'undefined' && wpIsGuest);
+      try { goBack(); } catch (e) {}
+      return inWp ? 'stay' : 'home';                                // Watch Party : une confirmation s'ouvre, on reste le temps du choix
+    }
+    if (homeOpen()) { try { nxSearchReset(); } catch (e) {} try { document.activeElement && document.activeElement.blur(); } catch (e) {} return 'stay'; }
+    return 'leave';
+  }
+
+  window.addEventListener('popstate', () => {
+    if (pendingReset) { pendingReset = false; guard = false; try { history.replaceState(null, '', location.pathname); } catch (e) {} return; }
+    if (!guard) return;                                              // navigation normale (hors garde)
+    guard = false;
+    const r = handleBack();
+    if (r === 'stay') ensureGuard();                                 // on reste : la garde est réarmée pour l'appui suivant
+    else if (r === 'leave') { try { history.back(); } catch (e) {} } // rien à fermer : le retour du navigateur fait son travail
+  });
 })();
 </script>
 </body>
