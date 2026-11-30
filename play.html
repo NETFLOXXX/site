@@ -3976,18 +3976,18 @@
     #up-next-card .up-next-close { top:-10px; right:-8px; width:24px; height:24px; }
     .overlay-top { height:130px; }
     #qs-pop { top:calc(max(8px, env(safe-area-inset-top)) + 100px); right:max(12px, env(safe-area-inset-right)); }
-    #nav-group { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:1fr; top:auto; bottom:calc(max(6px, env(safe-area-inset-bottom)) + 84px); left:0; right:0; margin:0 auto; width:min(560px, calc(100% - 28px)); gap:8px; }
-    #nav-prev, #nav-mid, #nav-next { grid-column:auto; justify-self:stretch; justify-content:center; }
+    #nav-group { top:calc(max(8px, env(safe-area-inset-top)) + 2px); bottom:auto; left:max(150px, calc(env(safe-area-inset-left) + 150px)); right:max(150px, calc(env(safe-area-inset-right) + 150px)); gap:8px; }
     .nav-btn { padding:0 14px; height:38px; font-size:.84rem; gap:6px; }
     .nav-btn.nav-mid { padding:0 16px; }
     .nav-btn-label { display:inline; }
-    #player-wrap.cv #skip-intro-btn { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 134px); }
-    #player-wrap.cv #up-next-card { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 134px); }
+    #player-wrap.cv #skip-intro-btn { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 92px); }
+    #player-wrap.cv #up-next-card { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 92px); }
     body.wp-room-active:not(.wp-fullscreen) #back-btn { padding:0; width:40px; height:40px; }
     body.wp-room-active:not(.wp-fullscreen) #sources-btn { height:38px; padding:0 14px; font-size:.82rem; }
     body.wp-room-active:not(.wp-fullscreen) #qs-btn { top:calc(max(8px, env(safe-area-inset-top)) + 48px); }
-    body.wp-room-active:not(.wp-fullscreen) #nav-group { bottom:84px; }
+    body.wp-room-active:not(.wp-fullscreen) #nav-group { top:10px; left:118px; right:118px; }
     body.wp-room-active:not(.wp-fullscreen) .nav-btn { height:34px; padding:0 12px; font-size:.78rem; }
+    body.wp-room-active:not(.wp-fullscreen) .nav-btn-label { display:none; }
   }
 
   /* ── Étiquettes −10 s / +10 s : sur les bords, jamais au-dessus/en dessous des boutons du centre ── */
