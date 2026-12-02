@@ -3763,8 +3763,7 @@
     /* Boutons : cible tactile confortable, aucun effet « survol » qui reste collé */
     .ctrl-btn { padding:9px; }
     .ctrl-btn:active { transform:scale(0.9); }
-    /* lecture + temps + son restent ; -10 / +10 : double-tap sur l'image ou boutons du centre */
-    .left-ctrls > .ctrl-btn:nth-child(2), .left-ctrls > .ctrl-btn:nth-child(3) { display:none; }
+    /* -10 / +10 : aussi dans la barre du bas, comme sur PC */
     #vol-slider { display:none; }
     .set-row, .settings-tab { min-height:46px; }
 
@@ -3775,6 +3774,8 @@
   /* Téléphone en portrait : 2 lignes (temps / son en haut, boutons répartis dessous) */
   @media (max-width:640px) and (orientation:portrait) {
     #time-display { display:inline !important; font-size:0.8rem; }
+    .right-ctrls { gap:0; }
+    @media (max-width:420px) { #time-display { display:none !important; } }   /* le temps est déjà dans le titre : on garde la place pour les 5 boutons de gauche */
     #bottom-bar { padding:0 12px max(10px, env(safe-area-inset-bottom)); }
     #player-wrap.cv #skip-intro-btn { bottom:132px; }
     #player-wrap.cv #up-next-card { bottom:128px; }
@@ -3844,15 +3845,13 @@
     @keyframes nxFlash { 0% { color:var(--red-h); transform:scale(.9); } 100% { color:#fff; transform:scale(1); } }
     @keyframes nxFlashBg { 0% { background:rgba(220,38,38,.38); border-color:rgba(220,38,38,.65); } 100% { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08); } }
     .cc-btn { transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), background .35s ease, box-shadow .15s; }
-    /* pictos des ronds du centre : proportionnés (avant : trop gros dans leur contour) */
-    .cc-btn.sm { width:64px; height:64px; }  .cc-btn.sm svg { width:28px; height:28px; }
-    .cc-btn.lg { width:96px; height:96px; }  .cc-btn.lg svg { width:42px; height:42px; }
-    #center-controls { gap:30px; }
+    /* boutons du centre : même taille que sur PC (le -10 / +10 était trop petit) */
   }
   @media (max-width:640px) and (orientation:portrait) {
-    .cc-btn.sm { width:58px; height:58px; }  .cc-btn.sm svg { width:26px; height:26px; }
-    .cc-btn.lg { width:90px; height:90px; }  .cc-btn.lg svg { width:40px; height:40px; }
-    #center-controls { gap:20px; }
+    /* portrait : taille PC adaptée à la largeur de l'écran, icône toujours proportionnée au rond */
+    .cc-btn.sm { width:78px; height:78px; }  .cc-btn.sm svg { width:37px; height:37px; }
+    .cc-btn.lg { width:98px; height:98px; }  .cc-btn.lg svg { width:47px; height:47px; }
+    #center-controls { gap:14px; }
   }
 
   /* ── Mode ambiance sur téléphone ── */
@@ -3928,7 +3927,7 @@
     #nav-group { top:calc(max(10px, env(safe-area-inset-top)) + 54px); bottom:auto; left:max(10px, env(safe-area-inset-left)); right:max(10px, env(safe-area-inset-right)); gap:8px; }
     .nav-btn { padding:0 14px; height:42px; font-size:.86rem; gap:6px; }
     .nav-btn.nav-mid { padding:0 16px; }
-    .nav-btn-label { display:inline; }
+    #nav-prev, #nav-next { width:46px; padding:0; justify-content:center; }     /* Précédent / Suivant : juste une flèche */
     #player-wrap.cv #skip-intro-btn { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 112px); }
     #player-wrap.cv #up-next-card { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 112px); }
 
@@ -3981,7 +3980,11 @@
     #nav-group { top:calc(max(8px, env(safe-area-inset-top)) + 2px); bottom:auto; left:max(150px, calc(env(safe-area-inset-left) + 150px)); right:max(150px, calc(env(safe-area-inset-right) + 150px)); gap:8px; }
     .nav-btn { padding:0 14px; height:38px; font-size:.84rem; gap:6px; }
     .nav-btn.nav-mid { padding:0 16px; }
-    .nav-btn-label { display:inline; }
+    #nav-prev, #nav-next { width:44px; padding:0; justify-content:center; }     /* Précédent / Suivant : juste une flèche */
+    /* boutons du centre : taille PC (légèrement adaptée à la hauteur d'écran) */
+    .cc-btn.sm { width:84px; height:84px; }  .cc-btn.sm svg { width:40px; height:40px; }
+    .cc-btn.lg { width:104px; height:104px; }  .cc-btn.lg svg { width:50px; height:50px; }
+    #center-controls { gap:26px; }
     #player-wrap.cv #skip-intro-btn { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 92px); }
     #player-wrap.cv #up-next-card { bottom:calc(max(6px, env(safe-area-inset-bottom)) + 92px); }
     body.wp-room-active:not(.wp-fullscreen) #back-btn { padding:0; width:40px; height:40px; }
@@ -3999,8 +4002,25 @@
   }
   @media (max-width:640px) and (orientation:portrait) {
     #seek-flash { padding:0 10px; }
-    .seek-label { font-size:.92rem; padding:7px 12px; border-radius:16px; }
+    .seek-label { font-size:.8rem; padding:6px 9px; border-radius:14px; }
   }
+
+  /* ── Résultats « personne » et liste saga / filmographie ── */
+  .suggestion .sg-thumb.person { width:70px; height:70px; border-radius:50%; }
+  .sg-thumb.nophoto { display:grid; place-items:center; background:radial-gradient(circle at 50% 35%, #3a3a3a 0%, #232323 70%); color:#fff; }
+  .sg-thumb.nophoto svg { width:60%; height:60%; display:block; fill:currentColor; stroke:none; opacity:.92; }
+  @media (max-width:768px) { .suggestion .sg-thumb.person { width:56px; height:56px; } }
+  #nx-list-pick[hidden] { display:none; }
+  #nx-list-pick { position:relative; margin-top:14px; padding:14px 10px 8px; text-align:left; background:#101010; border:1px solid rgba(255,255,255,.09); border-radius:22px; box-shadow:0 30px 80px rgba(0,0,0,.6); animation:nxPickIn .3s cubic-bezier(.16,1,.3,1) both; }
+  .nx-lp-head { display:flex; align-items:center; gap:14px; padding:0 8px 12px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .nx-lp-thumb { flex:0 0 auto; width:54px; height:80px; border-radius:10px; overflow:hidden; background:#1b1b1b; box-shadow:0 8px 22px rgba(0,0,0,.55); }
+  .nx-lp-thumb.round { width:68px; height:68px; border-radius:50%; }
+  .nx-lp-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .nx-lp-meta { min-width:0; flex:1; }
+  .nx-lp-title { font-size:1.25rem; font-weight:700; line-height:1.2; }
+  .nx-lp-sub { margin-top:3px; font-size:.85rem; color:rgba(255,255,255,.55); }
+  .nx-lp-close { flex:0 0 auto; width:36px; height:36px; border:none; border-radius:50%; background:rgba(255,255,255,.08); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  .nx-lp-list { max-height:min(560px, 62vh); overflow-y:auto; margin-top:6px; padding-right:4px; scrollbar-width:thin; scrollbar-color:#e50914 transparent; overscroll-behavior:contain; }
 </style>
 </head>
 <body>
@@ -4061,6 +4081,16 @@
       <label><span id="nx-sp-l-ep">Épisode</span><select id="nx-sp-ep"></select></label>
     </div>
     <button type="button" id="nx-sp-play"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M8 5v14l11-7z"/></svg><span id="nx-sp-play-t">Lire</span></button>
+  </div>
+
+  <!-- Liste de titres (saga / personne) -->
+  <div id="nx-list-pick" hidden>
+    <div class="nx-lp-head">
+      <div class="nx-lp-thumb" id="nx-lp-thumb"><img id="nx-lp-img" alt=""></div>
+      <div class="nx-lp-meta"><div class="nx-lp-title" id="nx-lp-title"></div><div class="nx-lp-sub" id="nx-lp-sub"></div></div>
+      <button type="button" class="nx-lp-close" id="nx-lp-close" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="nx-lp-list" id="nx-lp-list"></div>
   </div>
 
   <div id="nx-beta" role="note">
@@ -19745,7 +19775,9 @@ updateVolUI();
     tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10"/><rect width="20" height="14" x="2" y="3" rx="2"/></svg>',
     arrow: '<svg class="sg-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
-    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    saga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+    person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
   };
   const FALLBACK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect width="200" height="300" fill="#242424"/></svg>');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19770,8 +19802,30 @@ updateVolUI();
     }
     return null;
   }
-  /* ── Classement repris de accueil.html ── */
+  /* ── Recherche : logique reprise de accueil_1.html (classement, sagas, personnes, tolérance aux fautes) ── */
   const STOP = new Set(['the', 'le', 'la', 'les', 'un', 'une', 'des', 'de', 'du', 'and']);
+  function cleanSagaName(n) {
+    const raw = String(n || '').trim();
+    const c = raw.replace(/\s*[-–—:]?\s*\(?\b(saga|collection|trilogie|trilogy|franchise)\b\)?\s*$/i, '').replace(/^\s*(la\s+|the\s+)?(saga|collection)\s+(de\s+|du\s+|des\s+|d['’]\s*)?/i, '').replace(/\s*[-–—:]\s*$/, '').trim();
+    return c || raw;
+  }
+  function deptLabel(dept, fem) {
+    switch (dept) {
+      case 'Acting': return fem ? 'Actrice' : 'Acteur';
+      case 'Directing': return fem ? 'Réalisatrice' : 'Réalisateur';
+      case 'Writing': return 'Scénariste';
+      case 'Production': return fem ? 'Productrice' : 'Producteur';
+      case 'Camera': return 'Image & photographie';
+      case 'Sound': return 'Son & musique';
+      case 'Editing': return fem ? 'Monteuse' : 'Monteur';
+      case 'Art': return 'Décors & direction artistique';
+      case 'Costume & Make-Up': return 'Costumes & maquillage';
+      case 'Visual Effects': return 'Effets visuels';
+      case 'Lighting': return 'Éclairage';
+      case 'Creator': return fem ? 'Créatrice' : 'Créateur';
+      default: return 'Équipe technique';
+    }
+  }
   function sBaseKey(title) {
     const t = String(title || '').split(/\s*[:–—]\s*|\s+-\s+/)[0];
     let n = norm(t);
@@ -19796,6 +19850,14 @@ updateVolUI();
     }
     return t;
   }
+  // Une saga n'est développée que si la recherche correspond à SON NOM (jamais parce qu'un de ses films commence par les mêmes mots)
+  function sCollMatches(name, qn) {
+    const cn = norm(cleanSagaName(name));
+    if (!cn || !qn) return false;
+    if (cn === qn || cn.startsWith(qn + ' ')) return true;
+    if ((' ' + cn + ' ').includes(' ' + qn + ' ')) return true;
+    return qn.length >= 5 && cn.startsWith(qn);
+  }
   const SAGA_MIN = 5, collStats = new Map(), movieColl = new Map();
   function getMovieCollectionId(id) {
     if (!movieColl.has(id)) movieColl.set(id, (async () => {
@@ -19810,7 +19872,7 @@ updateVolUI();
         const r = await fetch(`${TMDB_BASE}/collection/${id}?api_key=${TMDB_KEY}&language=${L()}`); if (!r.ok) throw 0;
         const d = await r.json(), parts = d.parts || [];
         const votes = parts.reduce((t, p) => t + (p.vote_count || 0), 0), maxVc = Math.max(0, ...parts.map(p => p.vote_count || 0));
-        return { count: parts.length, parts, name: d.name, known: votes >= 12000 || maxVc >= 4000 };
+        return { count: parts.length, votes, parts, name: d.name, poster_path: d.poster_path, known: votes >= 12000 || maxVc >= 4000 };
       } catch (e) { collStats.delete(id); return null; }
     })());
     return collStats.get(id);
@@ -19844,7 +19906,7 @@ updateVolUI();
       const maxVc = Math.max(...arr.map(x => x.vote_count || 0)), maxPop = Math.max(...arr.map(x => x.popularity || 0));
       const known = arr.filter(x => (x.vote_count || 0) >= 0.15 * maxVc || (maxPop > 0 && (x.popularity || 0) >= 0.5 * maxPop));
       const rest = arr.filter(x => !known.includes(x)).sort((a, b) => fame(b) - fame(a));
-      known.sort((a, b) => (isExact(b, qn) - isExact(a, qn)) || (sDate(a) - sDate(b)));
+      known.sort((a, b) => { const ea = isExact(a, qn), eb = isExact(b, qn); return ea && eb ? fame(b) - fame(a) : (eb - ea) || (sDate(a) - sDate(b)); });
       const tier = Math.min(...arr.map(x => x._tier));
       list.push({ score: Math.max(...known.map(fame)) + [1.0, 0, -0.7, -1.5][tier], items: [...known, ...rest] });
     }
@@ -19879,21 +19941,25 @@ updateVolUI();
     if (tok !== token) return;
     lastRaw = raw;
     const q = noAcc(raw), enc = encodeURIComponent;
+    const wantPeople = /\S{2,}\s+\S{2,}/.test(raw);           // les personnes n'apparaissent qu'avec un nom complet (avec espace)
     let data = cache.get(q);
     if (!data) {
       abort = new AbortController(); const sg = abort.signal;
       try {
-        const [m, t, c] = await Promise.all([
-          tj(`/search/movie?query=${enc(q)}&page=1`, sg), tj(`/search/tv?query=${enc(q)}&page=1`, sg), tj(`/search/collection?query=${enc(q)}&page=1`, sg)]);
+        const [m, t, c, pe] = await Promise.all([
+          tj(`/search/movie?query=${enc(q)}&page=1`, sg), tj(`/search/tv?query=${enc(q)}&page=1`, sg), tj(`/search/collection?query=${enc(q)}&page=1`, sg),
+          wantPeople ? tj(`/search/person?query=${enc(q)}&page=1`, sg) : Promise.resolve({ results: [] })]);
         if (tok !== token) return;
         if (!m && !t && !c) return showErr(raw, tok);
-        data = { movies: (m && m.results) || [], tvs: (t && t.results) || [], colls: (c && c.results) || [] };
-        const pool = () => [...data.movies, ...data.tvs];
-        const flatQ = norm(q).replace(/ /g, ''), noSpace = !/\s/.test(q.trim()) && flatQ.length >= 5;
+        data = { movieData: m || {}, tvData: t || {}, collData: c || {}, persData: pe || {} };
+        // recherche tolérante : espace oublié (« starwars »), lettre en trop / en moins
+        const flatQ = norm(q).replace(/ /g, '');
+        const noSpace = !/\s/.test(q.trim()) && flatQ.length >= 5;
+        const poolItems = () => [...(data.movieData.results || []), ...(data.tvData.results || [])];
         const flatHas = it => [it.title, it.name].some(v => v && norm(v).replace(/ /g, '').includes(flatQ));
-        const mergeIn = (vm, vt) => { if (vm) data.movies = merge(data.movies, vm.results); if (vt) data.tvs = merge(data.tvs, vt.results); };
-        if (m && t && q.length >= 4 && (pool().length < 3 || (noSpace && pool().filter(flatHas).length < 2))) {
-          if (noSpace && pool().filter(flatHas).length < 2) {
+        const mergeIn = (vm, vt) => { if (vm) data.movieData.results = merge(data.movieData.results, vm.results); if (vt) data.tvData.results = merge(data.tvData.results, vt.results); };
+        if (m && t && q.length >= 4 && (poolItems().length < 3 || (noSpace && poolItems().filter(flatHas).length < 2))) {
+          if (noSpace && poolItems().filter(flatHas).length < 2) {
             const cuts = []; for (let i = 2; i <= flatQ.length - 2; i++) cuts.push(i);
             cuts.sort((x, y) => Math.abs(x - flatQ.length / 2) - Math.abs(y - flatQ.length / 2));
             const splits = cuts.slice(0, 6).map(i => flatQ.slice(0, i) + ' ' + flatQ.slice(i));
@@ -19903,7 +19969,7 @@ updateVolUI();
             res.forEach((r, i) => { const n = ((r && r.results) || []).filter(flatHas).length; if (n > bestN) { bestN = n; best = i; } });
             if (best >= 0) { const vt = await tj(`/search/tv?query=${enc(splits[best])}&page=1`, sg); if (tok !== token) return; mergeIn(res[best], vt); }
           }
-          if (pool().length < 3) {
+          if (poolItems().length < 3) {
             const shorter = [...new Set([q.slice(0, -1).trim(), q.slice(0, Math.max(3, Math.ceil(q.length * 0.6))).trim()])].filter(v => v.length >= 3 && v !== q);
             for (const v of shorter) {
               const [vm, vt] = await Promise.all([tj(`/search/movie?query=${enc(v)}&page=1`, sg), tj(`/search/tv?query=${enc(v)}&page=1`, sg)]);
@@ -19911,6 +19977,7 @@ updateVolUI();
             }
           }
         }
+        // « fast and » / « fast & »
         const conn = [];
         if (/\s(?:and|et)\s/i.test(q)) conn.push(q.replace(/\s(?:and|et)\s/ig, ' & '));
         if (/\s(?:and|et|&)$/i.test(q)) conn.push(q.replace(/\s*(?:and|et|&)$/i, '').trim());
@@ -19919,43 +19986,49 @@ updateVolUI();
           const [vm, vt] = await Promise.all([tj(`/search/movie?query=${enc(v)}&page=1`, sg), tj(`/search/tv?query=${enc(v)}&page=1`, sg)]);
           if (tok !== token) return; mergeIn(vm, vt);
         }
+        // requête courte : on lit aussi la 2e page des films
         if (m && (m.total_pages || 1) > 1 && (m.results || []).length >= 20 && q.length <= 8) {
           const m2 = await tj(`/search/movie?query=${enc(q)}&page=2`, sg); if (tok !== token) return;
-          if (m2) data.movies = merge(data.movies, m2.results);
+          if (m2) data.movieData.results = merge(data.movieData.results, m2.results);
         }
         if (m && t && c) cache.set(q, data);
       } catch (e) { if (e && e.name === 'AbortError') return; if (tok === token) showErr(raw, tok); return; }
     }
     if (tok !== token) return;
     try {
-      let qn = sRepairQuery(norm(raw), [...data.movies, ...data.tvs]);
-      const origOf = it => { const o = it.original_title || it.original_name; return o && (norm(o) === qn || sBaseKey(o) === qn) ? o : ''; };
-      const movies = data.movies.map(x => ({ ...x, type: 'movie', _orig: origOf(x) }));
-      const series = data.tvs.map(x => ({ ...x, type: 'tv', _orig: origOf(x) }));
-      const colls = data.colls.filter(x => x.poster_path).map(x => ({ ...x, type: 'collection' }));
-      let matched = [...movies, ...series, ...colls];
-      if (typeof Fuse !== 'undefined') {
-        const fuse = new Fuse(matched, { keys: [{ name: 'title', weight: 2 }, { name: 'name', weight: 2 }, { name: '_orig', weight: 1 }], threshold: 0.4, ignoreLocation: true,
-          getFn: (obj, path) => { const v = Fuse.config.getFn(obj, path); return v ? norm(v.toString()) : ''; } });
-        matched = fuse.search(qn).map(r => r.item);
-      } else matched = matched.filter(i => sTier(i, qn) < 3);
-      // collections TMDB : regroupent tous les films d'une licence dans l'ordre de sortie
+      let qn = norm(raw);
+      qn = sRepairQuery(qn, [...(data.movieData.results || []), ...(data.tvData.results || [])]);        // « starwars » → « star wars »
+      const fuseOpts = keys => ({ keys, threshold: 0.4, ignoreLocation: true, getFn: (obj, path) => { const v = Fuse.config.getFn(obj, path); return v ? norm(v.toString()) : ''; } });
+      const origOf = it => { const o = it.original_title || it.original_name; if (!o) return ''; return (norm(o) === qn || sBaseKey(o) === qn) ? o : ''; };
+      const movies = (data.movieData.results || []).map(x => ({ ...x, type: 'movie', _orig: origOf(x) }));
+      const series = (data.tvData.results || []).map(x => ({ ...x, type: 'tv', _orig: origOf(x) }));
+      const colls = (data.collData.results || []).filter(x => x.poster_path).map(x => ({ ...x, type: 'collection' }));
+      let matched;
+      if (typeof Fuse !== 'undefined') matched = new Fuse([...movies, ...series, ...colls], fuseOpts([{ name: 'title', weight: 2 }, { name: 'name', weight: 2 }, { name: '_orig', weight: 1 }])).search(qn).map(r => r.item);
+      else matched = [...movies, ...series, ...colls].filter(i => sTier(i, qn) < 3);
+      // collections : regroupent les films d'une licence dans l'ordre de sortie + carte « saga » (≥ 5 films ET connue)
       const collAll = matched.filter(i => i.type === 'collection');
-      const collNear = collAll.filter(c => { const n = norm(c.name); return n.startsWith(qn) || (' ' + n).includes(' ' + qn); });
-      const collCands = (collNear.length ? collNear : collAll.slice(0, 3)).slice(0, 8);
+      const collNear = collAll.filter(cc => sCollMatches(cc.name, qn));
+      const collCands = (collNear.length ? collNear : (qn.length >= 6 ? collAll.slice(0, 3).map(cc => ({ ...cc, _fuzzy: true })) : [])).slice(0, 8);
       const topMovies = matched.filter(i => i.type === 'movie' && i.poster_path && [i.title, i._orig].some(v => v && norm(v).startsWith(qn))).sort((a, b) => fame(b) - fame(a)).slice(0, 4);
       const belongs = await Promise.all(topMovies.map(x => getMovieCollectionId(x.id)));
       if (tok !== token) return;
-      const candIds = new Set(collCands.map(c => c.id));
+      const candIds = new Set(collCands.map(cc => cc.id));
       belongs.filter(Boolean).forEach(id => { if (!candIds.has(id)) { candIds.add(id); collCands.push({ id, name: '', type: 'collection' }); } });
-      const stats = await Promise.all(collCands.map(c => getCollectionStats(c.id)));
+      const stats = await Promise.all(collCands.map(cc => getCollectionStats(cc.id)));
       if (tok !== token) return;
-      const collMap = new Map(), collIdx = new Map(), extraParts = [], sagaIds = new Set();
-      collCands.forEach((c, i) => {
+      const collMap = new Map(), collIdx = new Map(), extraParts = [], sagaList = [];
+      collCands.forEach((cc, i) => {
         const st = stats[i]; if (!st) return;
-        if (st.count >= 2) st.parts.forEach((pt, idx) => { if (collMap.has(pt.id)) return; collMap.set(pt.id, c.id); collIdx.set(pt.id, idx); extraParts.push({ ...pt, type: 'movie', _coll: true }); });
-        if (st.count >= SAGA_MIN && st.known) sagaIds.add(c.id);
+        if (!cc._fuzzy && !sCollMatches(st.name || cc.name, qn)) return;     // trouvée via un de ses films : refusée si son NOM ne correspond pas
+        if (st.count >= 2) st.parts.forEach((pt, idx) => { if (collMap.has(pt.id)) return; collMap.set(pt.id, cc.id); collIdx.set(pt.id, idx); extraParts.push({ ...pt, type: 'movie', _coll: true }); });
+        if (st.count >= SAGA_MIN && st.known) {
+          cc.name = cc.name || st.name; cc.poster_path = cc.poster_path || st.poster_path;
+          if (!cc.poster_path) return;
+          cc._count = st.count; cc._votes = st.votes; sagaList.push(cc);
+        }
       });
+      const sagas = sagaList.sort((a, b) => b._votes - a._votes).slice(0, 2);
       const mediaAll = matched.filter(i => i.type !== 'collection');
       const seen = new Set(mediaAll.filter(i => i.type === 'movie').map(i => i.id));
       mediaAll.forEach(i => { if (i.type === 'movie' && collMap.has(i.id)) i._coll = true; });
@@ -19967,36 +20040,67 @@ updateVolUI();
       const eligible = mediaAll.filter(i => i.poster_path || sTier(i, qn) === 0);
       const shownOk = i => released(i) || almost(i);
       const media = eligible.filter(shownOk), late = eligible.filter(i => !shownOk(i));
-      const sorted = sortSearchMedia(media, qn, collMap, collIdx);
-      const sortedSet = new Set(sorted);
+      const sortedMedia = sortSearchMedia(media, qn, collMap, collIdx);
+      const sortedSet = new Set(sortedMedia);
       const tail = [...media.filter(i => !sortedSet.has(i)), ...late].sort((a, b) => fame(b) - fame(a));
-      // sagas connues (5 films et +) : leurs films d'abord, dans l'ordre de sortie
-      const sagaFilms = [], inSaga = new Set();
-      sagaIds.forEach(id => {
-        const films = media.filter(x => x.type === 'movie' && collMap.get(x.id) === id).sort((a, b) => sDate(a) - sDate(b));
-        films.forEach(f => inSaga.add(f.id)); sagaFilms.push(...films);
+      // personnes : nom complet uniquement ; acteurs / réalisateurs en priorité, autres métiers seulement si le nom est exact
+      let people = [];
+      if (wantPeople) {
+        const allP = (data.persData.results || []).map(pp => ({ ...pp, type: 'person' }));
+        const hits = typeof Fuse !== 'undefined' ? new Fuse(allP, { ...fuseOpts(['name']), threshold: 0.3 }).search(qn).map(r => r.item) : allP.filter(pp => norm(pp.name).includes(qn));
+        const byPop = (a, b) => (b.popularity || 0) - (a.popularity || 0);
+        const rank = pp => pp.known_for_department === 'Acting' ? 0 : pp.known_for_department === 'Directing' ? 1 : 2;
+        const prio = hits.filter(pp => rank(pp) < 2 && pp.profile_path).sort((a, b) => (rank(a) - rank(b)) || byPop(a, b)).slice(0, 2);
+        const exact = hits.filter(pp => norm(pp.name) === norm(qn)).sort((a, b) => (rank(a) - rank(b)) || byPop(a, b));
+        people = [...new Map([...prio, ...exact].map(pp => [pp.id, pp])).values()];
+        if (!people.length && !media.length && !late.length && !sagas.length) people = hits.sort(byPop).slice(0, 3);
+      }
+      // saga affichée = la carte saga PUIS tous ses films (ordre de sortie)
+      const sagaBlocks = [], inSaga = new Set();
+      sagas.forEach(sg => {
+        const films = media.filter(x => x.type === 'movie' && collMap.get(x.id) === sg.id).sort((a, b) => sDate(a) - sDate(b));
+        films.forEach(f => inSaga.add(f.id)); sagaBlocks.push(sg, ...films);
       });
-      const isIn = m => m.type === 'movie' && inSaga.has(m.id);
-      results = [...sagaFilms, ...sorted.filter(m => !isIn(m)), ...tail.filter(m => !isIn(m))].slice(0, 60);
+      const restMedia = sortedMedia.filter(x => !(x.type === 'movie' && inSaga.has(x.id)));
+      const tailMedia = tail.filter(x => !(x.type === 'movie' && inSaga.has(x.id)));
+      results = [...people, ...sagaBlocks, ...restMedia, ...tailMedia].slice(0, 60);
+      if (qn === 'the rock') {                                              // « the rock » : Dwayne Johnson toujours en premier
+        try { const dj = await tj('/person/18918', (abort || new AbortController()).signal); if (tok !== token) return; if (dj && dj.id) results = [{ ...dj, type: 'person' }, ...results.filter(r => !(r.type === 'person' && r.id === dj.id))]; } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
       active = results.length ? 0 : -1; shown = 6;
       render();
     } catch (e) { showErr(raw, tok); }
   }
+
   function showErr(raw, tok) { if (tok !== token) return; results = []; setHtml('<div class="suggestions-empty">' + ICON.search + '<span>' + esc(T.err()) + '</span></div>'); }
 
   function row(it, i) {
-    const title = it.title || it.name, isMovie = it.type === 'movie';
-    const year = (it.release_date || it.first_air_date || '').slice(0, 4);
+    const isPerson = it.type === 'person', isColl = it.type === 'collection', isMovie = it.type === 'movie';
+    const title = isPerson ? it.name : isColl ? cleanSagaName(it.title || it.name) : (it.title || it.name);
     const d = document.createElement('div');
     d.className = 'suggestion' + (i === active ? ' active' : '');
     d.style.setProperty('--d', Math.min(i, 8) * 45 + 'ms');
-    d.innerHTML = '<div class="sg-thumb"><img src="' + (it.poster_path ? IMG + 'w185' + it.poster_path : FALLBACK) + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'" alt=""></div>' +
-      '<div class="sg-body"><div class="suggestion-title">' + esc(title) + '</div>' +
-      '<div class="suggestion-year"><span class="sg-chip">' + (isMovie ? ICON.film + T.movie() : ICON.tv + T.tv()) + '</span><span class="sg-sub">' + (year || T.unknown()) + '</span></div>' +
-      (it.overview ? '<div class="sg-overview">' + esc(it.overview) + '</div>' : '') + '</div>' + ICON.arrow;
+    let thumb, meta, overview = '';
+    if (isPerson) {
+      thumb = '<div class="sg-thumb person' + (it.profile_path ? '' : ' nophoto') + '">' + (it.profile_path
+        ? '<img src="' + IMG + 'w185' + it.profile_path + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'" alt="">'
+        : '<svg viewBox="0 0.4 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c0-4.4 3.5-7 8.2-7s8.2 2.6 8.2 7z"/></svg>') + '</div>';
+      const known = (it.known_for || []).map(k => k.title || k.name).filter(Boolean).slice(0, 2).join(', ');
+      meta = '<span class="sg-chip">' + ICON.person + esc(deptLabel(it.known_for_department, it.gender === 1)) + '</span>' + (known ? '<span class="sg-sub">' + esc(known) + '</span>' : '');
+    } else {
+      thumb = '<div class="sg-thumb"><img src="' + (it.poster_path ? IMG + 'w185' + it.poster_path : FALLBACK) + '" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'" alt=""></div>';
+      if (isColl) meta = '<span class="sg-chip">' + ICON.saga + 'Saga</span><span class="sg-sub">' + (it._count ? it._count + ' films' : 'Tous les films') + '</span>';
+      else {
+        const year = (it.release_date || it.first_air_date || '').slice(0, 4);
+        meta = '<span class="sg-chip">' + (isMovie ? ICON.film + T.movie() : ICON.tv + T.tv()) + '</span><span class="sg-sub">' + (year || T.unknown()) + '</span>';
+        if (it.overview) overview = '<div class="sg-overview">' + esc(it.overview) + '</div>';
+      }
+    }
+    d.innerHTML = thumb + '<div class="sg-body"><div class="suggestion-title">' + esc(title) + '</div><div class="suggestion-year">' + meta + '</div>' + overview + '</div>' + ICON.arrow;
     d.addEventListener('click', () => choose(it));
     return d;
   }
+
   function moreBtn(sc) {
     const old = sc.querySelector('#load-more-btn'); if (old) old.remove();
     if (results.length <= shown) return;
@@ -20042,8 +20146,52 @@ updateVolUI();
   /* ── choix ── */
   function choose(it) {
     token++; close(); results = []; lastRaw = ''; inp.value = ''; inp.blur();
-    if (it.type === 'movie') { hidePicker(); loadMovieById(it.id); }
-    else showPicker(it);
+    if (it.type === 'movie') { hidePicker(); hideList(); loadMovieById(it.id); }          // film : lecture directe
+    else if (it.type === 'tv') { hideList(); showPicker(it); }                              // série : choix saison / épisode
+    else if (it.type === 'collection') showCollection(it);                                  // saga : liste de ses films
+    else if (it.type === 'person') showPerson(it);                                          // personne : ses films / séries connus
+  }
+
+  /* ── saga / personne : liste de titres à choisir (à la place des popups du site) ── */
+  const lp = $('nx-list-pick'), lpList = $('nx-lp-list');
+  let lpTok = 0;
+  function hideList() { lpTok++; if (lp) lp.hidden = true; }
+  $('nx-lp-close').addEventListener('click', () => { hideList(); inp.focus(); });
+  function openList(img, round, title, sub) {
+    $('nx-lp-img').src = img || FALLBACK; $('nx-lp-thumb').classList.toggle('round', !!round);
+    $('nx-lp-title').textContent = title || ''; $('nx-lp-sub').textContent = sub || '';
+    lpList.innerHTML = SKEL; lp.hidden = false; lpList.scrollTop = 0;
+  }
+  function fillList(items, my) {
+    if (my !== lpTok) return;
+    lpList.innerHTML = '';
+    if (!items.length) { lpList.innerHTML = '<div class="suggestions-empty">' + ICON.search + '<span>' + esc(T.none('')) + '</span></div>'; return; }
+    items.forEach((it, i) => { const r = row(it, i); r.classList.remove('active'); lpList.appendChild(r); });
+  }
+  async function showCollection(it) {
+    hidePicker();
+    const my = ++lpTok;
+    openList(it.poster_path ? IMG + 'w185' + it.poster_path : '', false, cleanSagaName(it.title || it.name), it._count ? it._count + ' films' : 'Saga');
+    const st = await getCollectionStats(it.id);
+    fillList(((st && st.parts) || []).map(pt => ({ ...pt, type: 'movie' })).sort((a, b) => sDate(a) - sDate(b)), my);   // ordre de sortie
+  }
+  async function showPerson(it) {
+    hidePicker();
+    const my = ++lpTok;
+    openList(it.profile_path ? IMG + 'w185' + it.profile_path : '', true, it.name, deptLabel(it.known_for_department, it.gender === 1));
+    let items = [];
+    try {
+      const r = await fetch(`${TMDB_BASE}/person/${it.id}/combined_credits?api_key=${TMDB_KEY}&language=${L()}`);
+      const d = await r.json();
+      let raw = it.known_for_department === 'Directing' ? (d.crew || []).filter(c => c.job === 'Director') : (d.cast || []);
+      const BAD = [10763, 10764, 10767];                                                  // actualités, télé-réalité, talk-shows : pas de rôle
+      raw = raw.filter(c => c.poster_path && !(c.genre_ids || []).some(g => BAD.includes(g)));
+      const seenK = new Set();
+      items = raw.map(c => ({ ...c, type: c.media_type === 'movie' ? 'movie' : 'tv' })).filter(c => { const k = c.type + c.id; if (seenK.has(k)) return false; seenK.add(k); return true; });
+      const solid = items.filter(c => (c.vote_count || 0) >= 100);
+      items = (solid.length >= 6 ? solid : items).sort((a, b) => fame(b) - fame(a)).slice(0, 30);
+    } catch (e) {}
+    fillList(items, my);
   }
 
   /* ── saison / épisode ── */
@@ -20090,7 +20238,7 @@ updateVolUI();
   selS.addEventListener('change', fillEpisodes);
   btn.addEventListener('click', () => { if (!cur) return; const id = cur.id, s = selS.value, e = selE.value; hidePicker(); loadSeriesById(id, s, e); });
 
-  window.nxSearchReset = function () { token++; close(); results = []; lastRaw = ''; inp.value = ''; hidePicker(); };
+  window.nxSearchReset = function () { token++; close(); results = []; lastRaw = ''; inp.value = ''; hidePicker(); hideList(); };
 })();
 </script>
 <script>
@@ -20396,7 +20544,7 @@ updateVolUI();
   let guard = false, pendingReset = false;
 
   const playerShown = () => getComputedStyle(ls).display === 'none';          // l'accueil est masqué = on est dans le lecteur (ou son chargement)
-  const homeOpen = () => { const pk = $('nx-series-pick'), sg = $('suggestions'); return !!((pk && !pk.hidden) || (sg && sg.innerHTML.trim())); };
+  const homeOpen = () => { const pk = $('nx-series-pick'), lk = $('nx-list-pick'), sg = $('suggestions'); return !!((pk && !pk.hidden) || (lk && !lk.hidden) || (sg && sg.innerHTML.trim())); };
   const closable = () => playerShown() || homeOpen();
 
   function ensureGuard() {
