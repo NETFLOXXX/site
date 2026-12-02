@@ -3928,6 +3928,7 @@
     .nav-btn { padding:0 14px; height:42px; font-size:.86rem; gap:6px; }
     .nav-btn.nav-mid { padding:0 16px; }
     #nav-prev, #nav-next { width:46px; padding:0; justify-content:center; }     /* Précédent / Suivant : juste une flèche */
+    #nav-prev .nav-btn-label, #nav-next .nav-btn-label { display:none; }
     #player-wrap.cv #skip-intro-btn { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 112px); }
     #player-wrap.cv #up-next-card { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 112px); }
 
@@ -3981,6 +3982,7 @@
     .nav-btn { padding:0 14px; height:38px; font-size:.84rem; gap:6px; }
     .nav-btn.nav-mid { padding:0 16px; }
     #nav-prev, #nav-next { width:44px; padding:0; justify-content:center; }     /* Précédent / Suivant : juste une flèche */
+    #nav-prev .nav-btn-label, #nav-next .nav-btn-label { display:none; }
     /* boutons du centre : taille PC (légèrement adaptée à la hauteur d'écran) */
     .cc-btn.sm { width:84px; height:84px; }  .cc-btn.sm svg { width:40px; height:40px; }
     .cc-btn.lg { width:104px; height:104px; }  .cc-btn.lg svg { width:50px; height:50px; }
@@ -4021,6 +4023,18 @@
   .nx-lp-sub { margin-top:3px; font-size:.85rem; color:rgba(255,255,255,.55); }
   .nx-lp-close { flex:0 0 auto; width:36px; height:36px; border:none; border-radius:50%; background:rgba(255,255,255,.08); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
   .nx-lp-list { max-height:min(560px, 62vh); overflow-y:auto; margin-top:6px; padding-right:4px; scrollbar-width:thin; scrollbar-color:#e50914 transparent; overscroll-behavior:contain; }
+
+  /* ── Recherche d'une nouvelle image (avance / retour rapide, timeline) : le fond se floute et brille, puis reprend sa netteté ── */
+  #nx-seek-veil { position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0; overflow:hidden;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.22) 0%, rgba(0,0,0,.62) 100%);
+    -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px);
+    transition:opacity .55s ease, backdrop-filter .55s ease, -webkit-backdrop-filter .55s ease; }
+  #nx-seek-veil::after { content:''; position:absolute; inset:0; opacity:0; transition:opacity .4s ease;
+    background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,.09) 50%, transparent 70%); background-size:250% 100%; animation:nxVeilSweep 1.5s linear infinite; }
+  #nx-seek-veil.on { opacity:1; -webkit-backdrop-filter:blur(14px) saturate(.85); backdrop-filter:blur(14px) saturate(.85); transition:opacity .3s ease, backdrop-filter .35s ease, -webkit-backdrop-filter .35s ease; }
+  #nx-seek-veil.on::after { opacity:1; }
+  @keyframes nxVeilSweep { from { background-position:130% 0; } to { background-position:-130% 0; } }
+  @media (prefers-reduced-motion: reduce) { #nx-seek-veil::after { animation:none; } }
 </style>
 </head>
 <body>
@@ -4130,6 +4144,7 @@
 <div id="player-wrap">
   <video id="video" playsinline x-webkit-airplay="allow" disableRemotePlayback></video>
   <canvas id="freeze-frame"></canvas>
+  <div id="nx-seek-veil"></div>
   <iframe id="embed-frame" src="about:blank" width="100%" height="100%" frameborder="0" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
   <div class="overlay-gradient"></div>
   <div class="overlay-top"></div>
@@ -20600,6 +20615,34 @@ updateVolUI();
     if (r === 'stay') ensureGuard();                                 // on reste : la garde est réarmée pour l'appui suivant
     else if (r === 'leave') { try { history.back(); } catch (e) {} } // rien à fermer : le retour du navigateur fait son travail
   });
+})();
+</script>
+<script>
+/* Animation pendant la recherche d'une nouvelle image (avance rapide, retour, timeline) : visible seulement si la recherche dure */
+(function () {
+  const v = document.getElementById('video'), veil = document.getElementById('nx-seek-veil');
+  if (!v || !veil) return;
+  let showT = null, failT = null, doneT = null;
+  const show = () => { veil.classList.add('on'); };
+  const hide = () => { clearTimeout(showT); clearTimeout(failT); clearTimeout(doneT); veil.classList.remove('on'); };
+  v.addEventListener('seeking', () => {
+    try { if (scrubbing) return; } catch (e) {}                 // pendant un glisser sur la timeline : pas de clignotement
+    clearTimeout(showT); clearTimeout(failT);
+    showT = setTimeout(show, 170);                              // une recherche instantanée ne montre rien
+    failT = setTimeout(hide, 15000);                            // filet de sécurité
+  });
+  const ready = () => {
+    clearTimeout(showT);
+    if (!veil.classList.contains('on')) return;
+    let fired = false;
+    const fin = () => { if (fired) return; fired = true; hide(); };
+    if (typeof v.requestVideoFrameCallback === 'function') { try { v.requestVideoFrameCallback(fin); } catch (e) {} }
+    doneT = setTimeout(fin, 700);                               // la nouvelle image est affichée : le fond reprend sa netteté en fondu
+  };
+  v.addEventListener('seeked', ready);
+  v.addEventListener('playing', ready);
+  v.addEventListener('emptied', hide);
+  v.addEventListener('error', hide);
 })();
 </script>
 </body>
