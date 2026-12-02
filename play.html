@@ -3902,32 +3902,35 @@
     /* vidéo entière (plus rognée sur les côtés) */
     #player-wrap video, #player-wrap #freeze-frame { object-fit:contain; }
 
-    /* Barre du haut (une seule ligne) :  [←]  Titre · épisode  [🌐] [⚙ langue/qualité]  — boutons ronds, sans texte */
-    #back-btn { top:max(10px, env(safe-area-inset-top)); left:max(10px, env(safe-area-inset-left)); width:44px; height:44px; padding:0; border-radius:50%; justify-content:center; gap:0; }
+    /* Ligne 1 (tout sur la même ligne) :  [←]  [‹ Épisodes ›]  [Sources]  —  ligne 2 : Langue · Qualité  —  ligne 3 : affiche + titre */
+    #back-btn { top:max(10px, env(safe-area-inset-top)); left:max(10px, env(safe-area-inset-left)); width:40px; height:40px; padding:0; border-radius:50%; justify-content:center; gap:0; }
     #back-btn span { display:none; }
     #back-btn svg { width:22px; height:22px; }
     /* Sources et Langue · Qualité : comme avant (pastilles avec texte). Ligne 1 : Sources ; ligne 2 : Langue · Qualité */
-    #sources-btn { top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right)); height:44px; padding:0 18px; font-size:.94rem; }
+    #sources-btn { top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right)); height:40px; padding:0 14px; font-size:.88rem; gap:7px; }
+    #sources-btn svg { width:20px; height:20px; }
     /* lignes du haut : 1 Retour · Sources / 2 Précédent · Épisodes · Suivant / 3 Langue · Qualité / 4 affiche + titre */
-    #qs-btn { top:calc(max(10px, env(safe-area-inset-top)) + 106px); right:max(10px, env(safe-area-inset-right)); }
-    #title-info { top:calc(max(10px, env(safe-area-inset-top)) + 108px); left:max(12px, env(safe-area-inset-left)); right:max(12px, env(safe-area-inset-right)); gap:12px; align-items:center; pointer-events:none; }
-    #player-wrap:not(:has(#qs-btn[hidden])) #title-info { top:calc(max(10px, env(safe-area-inset-top)) + 160px); }   /* Langue · Qualité affichée : le titre passe sur la ligne suivante */
-    #player-wrap:not(:has(#qs-btn[hidden])) .overlay-top { height:270px; }
+    #qs-btn { top:calc(max(10px, env(safe-area-inset-top)) + 50px); right:max(10px, env(safe-area-inset-right)); }
+    #title-info { top:calc(max(10px, env(safe-area-inset-top)) + 102px); left:max(12px, env(safe-area-inset-left)); right:max(12px, env(safe-area-inset-right)); gap:12px; align-items:center; pointer-events:none; }
+    #player-wrap:has(#qs-btn[hidden]) #title-info { top:calc(max(10px, env(safe-area-inset-top)) + 52px); }   /* pas de Langue · Qualité : le titre remonte */
+    #player-wrap:not(:has(#qs-btn[hidden])) .overlay-top { height:230px; }
     #title-poster { width:58px; height:81px; }
     #title-text { min-width:0; }
     #title-text h3 { font-size:1.02rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:normal; }
     #title-text p { font-size:.78rem; margin-top:2px; }
-    .overlay-top { height:220px; }
+    .overlay-top { height:170px; }
     #up-next-card { left:max(10px, env(safe-area-inset-left)); right:max(10px, env(safe-area-inset-right)); width:auto; max-width:none; }
     #up-next-card .up-next-poster { width:64px; }
     #up-next-card .up-next-desc { -webkit-line-clamp:1; }
     #up-next-card .up-next-close { top:-10px; right:-4px; }
-    #qs-pop { top:calc(max(10px, env(safe-area-inset-top)) + 160px); right:max(10px, env(safe-area-inset-right)); }
-    /* Précédent / Épisodes / Suivant : EN HAUT, centrés (« Épisodes » toujours pile au centre), sous Retour / Sources */
-    #nav-group { top:calc(max(10px, env(safe-area-inset-top)) + 54px); bottom:auto; left:max(10px, env(safe-area-inset-left)); right:max(10px, env(safe-area-inset-right)); gap:8px; }
-    .nav-btn { padding:0 14px; height:42px; font-size:.86rem; gap:6px; }
-    .nav-btn.nav-mid { padding:0 16px; }
-    #nav-prev, #nav-next { width:46px; padding:0; justify-content:center; }     /* Précédent / Suivant : juste une flèche */
+    #qs-pop { top:calc(max(10px, env(safe-area-inset-top)) + 98px); right:max(10px, env(safe-area-inset-right)); }
+    /* Précédent / Épisodes / Suivant : SUR LA MÊME LIGNE que Retour et Sources, centrés dans l'espace libre entre les deux (aucun chevauchement) */
+    #nav-group { top:max(10px, env(safe-area-inset-top)); bottom:auto; left:max(56px, calc(env(safe-area-inset-left) + 56px)); right:max(126px, calc(env(safe-area-inset-right) + 126px));
+      grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:auto; justify-content:center; align-items:center; column-gap:6px; }
+    #nav-prev, #nav-mid, #nav-next { grid-column:auto; justify-self:auto; }
+    .nav-btn { padding:0 12px; height:40px; font-size:.84rem; gap:6px; }
+    .nav-btn.nav-mid { padding:0 12px; }
+    #nav-prev, #nav-next { width:40px; padding:0; justify-content:center; }     /* Précédent / Suivant : juste une flèche */
     #nav-prev .nav-btn-label, #nav-next .nav-btn-label { display:none; }
     #player-wrap.cv #skip-intro-btn { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 112px); }
     #player-wrap.cv #up-next-card { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 112px); }
@@ -3942,13 +3945,19 @@
     .ctrl-btn { padding:10px; }
     .ctrl-btn svg { width:24px; height:24px; }
   }
+  /* écrans très étroits : « Sources » en icône seule pour garder la place de la navigation sur la même ligne */
+  @media (max-width:375px) and (orientation:portrait) {
+    #sources-btn { width:40px; padding:0; justify-content:center; gap:0; }
+    #sources-btn span { display:none; }
+    #nav-group { right:max(60px, calc(env(safe-area-inset-right) + 60px)); }
+  }
   /* Watch Party portrait : même principe, un peu plus compact (le lecteur est plus petit) */
   @media (max-width:640px) and (orientation:portrait) {
     body.wp-room-active:not(.wp-fullscreen) #back-btn { top:8px; width:40px; height:40px; }
     body.wp-room-active:not(.wp-fullscreen) #sources-btn { top:8px; right:8px; height:40px; padding:0 14px; font-size:.84rem; }
     body.wp-room-active:not(.wp-fullscreen) #qs-btn { top:56px; right:8px; width:40px; height:36px; padding:0; justify-content:center; }
     body.wp-room-active:not(.wp-fullscreen) #qs-btn-label { display:none; }
-    body.wp-room-active:not(.wp-fullscreen) #nav-group { top:56px; left:56px; right:56px; }
+    body.wp-room-active:not(.wp-fullscreen) #nav-group { top:8px; left:56px; right:122px; }
     body.wp-room-active:not(.wp-fullscreen) .nav-btn-label { display:none; }
     body.wp-room-active:not(.wp-fullscreen) #center-controls { padding-bottom:48px; }
     body.wp-room-active:not(.wp-fullscreen) .nav-btn { height:36px; padding:0 12px; font-size:.8rem; }
